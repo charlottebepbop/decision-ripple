@@ -274,7 +274,7 @@ python3 scripts/add_decision.py "Open the Rotterdam South hub in Q2" \
 
 Drop `--dry-run` only when the printed note is the one you want. Set `DECISION_VAULT` first when this is not the Kestrel sample.
 
-**4. Let an agent use it.** `.mcp.json` runs `scripts/serve.sh`. The script builds the full-text index, then starts Relate's MCP server, read-only and live. With `DECISION_VAULT` set, the server reads that folder. With the variable unset, the server reads the sample `vault/`. The server offers two tools: `read_cypher` and `get_schema`. `CLAUDE.md` tells the agent which query to run, and to use slugs. With Claude Code:
+**4. Let an agent use it.** `.mcp.json` runs `scripts/serve.sh`. The script builds the full-text index, then starts Relate's MCP server, read-only and live. With `DECISION_VAULT` set, the server reads that folder. With the variable unset, the server reads the sample `vault/`. The server offers two tools: `read_cypher` and `get_schema`. `CLAUDE.md` tells the agent which query to run, and to use slugs. This step needs an LLM: it uses Claude Code (Anthropic) with its default model. Sign in with your own Claude account, or set `ANTHROPIC_API_KEY`. Steps 1 to 3 need no key. With Claude Code:
 
 ```bash
 claude
