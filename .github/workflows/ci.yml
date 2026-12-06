@@ -39,10 +39,10 @@ jobs:
           curl -fsSL https://relatedb.ai/install.sh | bash
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       # install.sh always fetches the latest release and has no version pin.
-      - name: Relate is v1.1 or v1.2
+      - name: Relate is v1.x
         run: |
           relate --version
-          relate --version | grep -qE "v1\.[12]\.[0-9]+"
+          relate --version | grep -qE "v1\.[0-9]+\.[0-9]+"
       - name: Scenario tests
         run: |
           python3 -m unittest discover -s tests -p 'test_scenarios.py' -v
