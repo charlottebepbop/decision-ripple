@@ -125,7 +125,7 @@ python3 scripts/list_slugs.py assumption
 python3 scripts/list_slugs.py project decision person
 ```
 
-`--param` parses its value as JSON first, and a bare word is a string, so `--param assumption=ops-data-complete` is the form to paste. A phrase for `5-why` is a JSON string: `--param term='"annual mapping"'`. Queries 1, 3, 4, and 5 stop with `ParameterMissing` until that flag is present. Queries 2 and 6 take no parameter.
+`--param` parses its value as JSON first, and a bare word is a string, so `--param assumption=ops-data-complete` is the form to paste. A phrase for `5-why` is a JSON string: `--param term='"annual mapping"'`. Queries 1, 3, 4, 5 and 12 stop with `ParameterMissing` until that flag is present. Queries 2 and 6 take no parameter.
 
 | Query | Question | Parameter |
 |---|---|---|
@@ -135,6 +135,7 @@ python3 scripts/list_slugs.py project decision person
 | `4-tell.cypher` | The ripple, turned around per person, most exposed first | `assumption` |
 | `5-why.cypher` | Why did we decide this? Full-text `SEARCH` over decision notes, then who decided, what it rests on, what replaced it | `term` |
 | `6-exposed.cypher` | Which live decisions still rest on an assumption a signal has weakened, broken, supported, or confirmed? Supports and confirmations are labelled and are not risk. | none |
+| `12-path.cypher` | Why does this person hear about this signal? Each live decision on the path from the signal to them | `assumption`, `person` |
 
 ```bash
 relate query --snapshot-format markdown --markdown-body-properties text \
@@ -219,6 +220,17 @@ python3 scripts/add_signal.py q1-budget-holds BREAKS \
 `examples/briefs/` holds four briefs made this way on a fresh clone, so you can read the
 output without running anything.
 Effects are `BREAKS`, `WEAKENS`, `SUPPORTS` (evidence, not proof) and `CONFIRMS`. A `SUPPORTS` or `CONFIRMS` brief names the live decisions that rest on the assumption and labels them support or confirmation, not a risk. It still says that no live decision needs a second look, and it does not open a tell list. `6-exposed` shows the same signal, with that label.
+
+Why does the People Lead hear about a finance memo? Ask for the path, after the signal above:
+
+```bash
+relate query --snapshot-format markdown --markdown-body-properties text \
+  --database "${DECISION_VAULT:-vault}" --mode table --max-rows 0 \
+  --param assumption=q1-budget-holds --param person=saskia-de-wit \
+  < queries/12-path.cypher
+```
+
+Two rows: **Hire 25 drivers in Q1** and **Hire the Lyon city lead in December**, both critical. On a vault with no signal on that assumption it returns no rows.
 
 **3. Record the decision that follows.** The hub's Q1 opening lost its budget, so it moves to Q2:
 
